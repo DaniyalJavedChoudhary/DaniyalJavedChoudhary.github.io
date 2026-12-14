@@ -133,6 +133,7 @@
       <p>I designed and wrote the complete ESP32 firmware: nine FreeRTOS tasks for pumps, heater, stirrer, ultrasonic, flow, pH and temperature sensing, and Wi-Fi, with telemetry over MQTT to a Node-RED dashboard. Moving dosing feedback from flow-pulse counting to ultrasonic level measurement, and gating interrupts while actuators switched, fixed the dosing accuracy.</p>
       <div class="result">Dosing error: 40–186% → within ±2%</div>
       <div class="stack">ESP32 · ESP-IDF · FreeRTOS · MQTT · Node-RED · Docker · Grade A+</div>
+      <div class="more"><a href="https://github.com/DaniyalJavedChoudhary/ESP32-Automated-Batch-Mixer">Code on GitHub</a></div>
     </div>
     <div class="card">
       <div class="kind">Personal project · 2026</div>
@@ -143,15 +144,15 @@
     <div class="card">
       <div class="kind">University project</div>
       <h3>Smart AC energy meter</h3>
-      <p>ESP32 energy meter that measures AC voltage and current with ZMPT101B and CT sensors and sends readings to a ThingsBoard dashboard.</p>
-      <div class="stack">ESP32 · ZMPT101B · CT sensor · ThingsBoard</div>
+      <p>ESP32 meter that measures AC voltage and current with ZMPT101B and CT sensors, calculates power and energy, and shows the readings on an LCD.</p>
+      <div class="stack">ESP32 · ZMPT101B · CT sensor · EmonLib</div>
       <div class="more"><a href="https://github.com/DaniyalJavedChoudhary/Smart_Energy_meter">Code on GitHub</a></div>
     </div>
     <div class="card">
       <div class="kind">Project</div>
       <h3>RFID attendance system</h3>
-      <p>Raspberry Pi attendance and monitoring system with RFID readers, a Python back end and a dashboard.</p>
-      <div class="stack">Raspberry Pi · RFID · Python · Node-RED</div>
+      <p>Attendance system on a Raspberry Pi Pico W with an RC522 RFID reader. Each scan is published over MQTT for live tracking.</p>
+      <div class="stack">Raspberry Pi Pico W · RC522 · MicroPython · MQTT</div>
       <div class="more"><a href="https://github.com/DaniyalJavedChoudhary/RFID-Attendance-Project">Code on GitHub</a></div>
     </div>
   </div>
@@ -189,7 +190,7 @@
       <div class="stack">Raspberry Pi Pico W · MicroPython · BME280 · Google Apps Script</div>
     </div>
   </div>
-  <p class="sub" style="margin-top:18px">Drivers and smaller projects on <a href="https://github.com/DaniyalJavedChoudhary">GitHub</a>: MPU9250 I2C driver for ESP32, HX711 load-cell driver, SNTP time client, SIP client, HTTP web server for industrial water management and ThingsBoard integration.</p>
+  <p class="sub" style="margin-top:18px">Drivers and smaller projects on <a href="https://github.com/DaniyalJavedChoudhary">GitHub</a>: an MPU9250 IMU driver for ESP32, an industrial water management system with an HTTP web server (Real-Time Embedded Systems course project), an ESP32-S3 SIP headset, and ThingsBoard and WebSocket examples.</p>
 </div></section>
 
 <section id="experience"><div class="wrap">
