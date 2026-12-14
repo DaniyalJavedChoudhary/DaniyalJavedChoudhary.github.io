@@ -74,6 +74,14 @@
   .featured .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .featured .shots img{border-radius:12px;border:1px solid var(--line);background:#fff;object-fit:cover;width:100%;height:100%}
   .featured .shots .big{grid-row:span 2}
+  .tasks{background:var(--navy);border-radius:14px;overflow:hidden;color:#d4dce8;box-shadow:0 18px 36px rgba(12,22,40,.25)}
+  .tasks-head{display:flex;align-items:center;gap:6px;padding:12px 16px;background:var(--navy-2);font-size:13px}
+  .tasks-head span{width:10px;height:10px;border-radius:50%;background:#3a4a66}
+  .tasks-head b{margin-left:8px;font-weight:600;color:#9fb0c8}
+  .tasks ul{list-style:none;padding:14px 18px 18px}
+  .tasks li{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
+  .tasks li:last-child{border-bottom:none}
+  .tasks code{flex:none;width:96px;font-family:"JetBrains Mono",monospace;font-size:13px;color:#5fd3cb}
   .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
   .t-teal{background:var(--teal-soft);color:var(--teal)}
   .t-amber{background:var(--amber-soft);color:var(--amber)}
@@ -207,10 +215,19 @@
   <p class="lead">Research and academic projects, edge AI work for clients, and embedded systems built at university and for clients in several countries.</p>
 
   <div class="featured reveal">
-    <div class="shots">
-      <img class="big" src="img/fyp-hardware.jpg" alt="Batch mixing system hardware with two tanks, mixer and dispensing tank">
-      <img src="img/fyp-dashboard.jpg" alt="Node-RED dashboard showing tank levels, temperature, pH and stirrer speed">
-      <img src="img/fyp-architecture.jpg" alt="System diagram: sensors and actuators connected to the ESP32">
+    <div class="tasks">
+      <div class="tasks-head"><span></span><span></span><span></span><b>FreeRTOS tasks · ESP32</b></div>
+      <ul>
+        <li><code>startup</code>NVS, Wi-Fi and MQTT, then starts the others</li>
+        <li><code>wifi</code>keeps the connection up</li>
+        <li><code>pumps</code>doses a requested volume</li>
+        <li><code>us_sensor</code>tank level every 50 ms while dosing</li>
+        <li><code>flow</code>flow rate for the dashboard</li>
+        <li><code>heater</code>on/off control with hysteresis</li>
+        <li><code>ph</code>60 readings, outliers trimmed</li>
+        <li><code>ds18b20</code>temperature</li>
+        <li><code>motor</code>PI speed control of the stirrer</li>
+      </ul>
     </div>
     <div>
       <span class="tag t-teal">Final year project · Grade A+</span>
