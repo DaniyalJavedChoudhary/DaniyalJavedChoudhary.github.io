@@ -18,7 +18,9 @@
     --teal:#0e8a8a;--teal-soft:#e3f3f2;--amber:#c27a12;--amber-soft:#fbf1e1;--blue:#2f5fb3;--blue-soft:#e8eefa
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+  body,body *{caret-color:transparent}
+  .tasks,.stat,.metric,.stack,.tag,.btn{-webkit-user-select:none;user-select:none}
   body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
   a{color:var(--teal);text-decoration:none}
   a:hover{text-decoration:underline}
