@@ -100,21 +100,38 @@
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <h2>Research and technical projects</h2>
+  <h2>Edge AI projects</h2>
   <div class="cards">
     <div class="card">
       <div class="kind">Independent project · 2026</div>
       <h3>Wi-Fi CSI indoor localization</h3>
       <p>Two ESP32-C3 boards in promiscuous mode capture channel state information on 64 subcarriers and stream amplitude and variance features to a Python pipeline. A Random Forest classifier trained on 600 labelled samples locates a person among six positions in a room, with a real-time inference script.</p>
-      <span class="result">98.33% classification accuracy, 6 positions</span>
+      <div class="result">98.33% classification accuracy, 6 positions</div>
       <div class="stack">ESP-IDF · C · Python · scikit-learn</div>
       <div class="more"><a href="https://github.com/DaniyalJavedChoudhary/wifi-csi-localization">Code on GitHub</a></div>
     </div>
     <div class="card">
+      <div class="kind">Freelance client project</div>
+      <h3>On-device pedestrian counter for park entrances</h3>
+      <p>A low-cost visitor counter that runs fully on a Coral Dev Board Micro. An always-on Visual Wake Words model wakes an INT8 YOLOv8n pedestrian detector on the Edge TPU, followed by a lightweight tracker and a line-crossing counter. No images leave the device.</p>
+      <div class="result">F1 0.879 · 5.2 FPS live · count error within ±1 to ±5</div>
+      <div class="stack">Coral Dev Board Micro · Edge TPU · YOLOv8n (INT8) · Visual Wake Words · tracking</div>
+    </div>
+    <div class="card">
+      <div class="kind">Freelance client project</div>
+      <h3>Edge AI water-quality anomaly detection</h3>
+      <p>Anomaly detection for early algal blooms, contamination and sensor faults, running inside ESP32 sensor firmware. Compared statistical and neural models on pH, conductivity, turbidity and TDS data, and compiled both a Mahalanobis-distance detector and a dense autoencoder into the firmware.</p>
+      <div class="result">F1 0.9965 · +2.8 KB flash, 24 B RAM on ESP32</div>
+      <div class="stack">ESP32-WROOM-32E · Python · PyTorch · scikit-learn · C++ · Arduino-ESP32</div>
+    </div>
+  </div>
+  <h2 style="margin-top:40px">Embedded systems and IoT projects</h2>
+  <div class="cards">
+    <div class="card">
       <div class="kind">Final year project · 2025–2026</div>
       <h3>Automated batch mixing and neutralization system</h3>
       <p>I designed and wrote the complete ESP32 firmware: nine FreeRTOS tasks for pumps, heater, stirrer, ultrasonic, flow, pH and temperature sensing, and Wi-Fi, with telemetry over MQTT to a Node-RED dashboard. Moving dosing feedback from flow-pulse counting to ultrasonic level measurement, and gating interrupts while actuators switched, fixed the dosing accuracy.</p>
-      <span class="result">Dosing error: 40–186% → within ±2%</span>
+      <div class="result">Dosing error: 40–186% → within ±2%</div>
       <div class="stack">ESP32 · ESP-IDF · FreeRTOS · MQTT · Node-RED · Docker · Grade A-</div>
     </div>
     <div class="card">
@@ -124,13 +141,55 @@
       <div class="stack">Node.js · MQTT · Docker</div>
     </div>
     <div class="card">
-      <div class="kind">Personal project · 2026</div>
-      <h3>APEX: paper-trading and market-data platform</h3>
-      <p>A Python back end with a risk-checked order-execution engine and a live data stream, a React and TypeScript front end, and an automated test suite of about 170 test files.</p>
-      <div class="stack">Python · FastAPI · React · TypeScript · Docker · pytest</div>
+      <div class="kind">University project</div>
+      <h3>Smart AC energy meter</h3>
+      <p>ESP32 energy meter that measures AC voltage and current with ZMPT101B and CT sensors and sends readings to a ThingsBoard dashboard.</p>
+      <div class="stack">ESP32 · ZMPT101B · CT sensor · ThingsBoard</div>
+      <div class="more"><a href="https://github.com/DaniyalJavedChoudhary/Smart_Energy_meter">Code on GitHub</a></div>
+    </div>
+    <div class="card">
+      <div class="kind">Project</div>
+      <h3>RFID attendance system</h3>
+      <p>Raspberry Pi attendance and monitoring system with RFID readers, a Python back end and a dashboard.</p>
+      <div class="stack">Raspberry Pi · RFID · Python · Node-RED</div>
+      <div class="more"><a href="https://github.com/DaniyalJavedChoudhary/RFID-Attendance-Project">Code on GitHub</a></div>
     </div>
   </div>
-  <p class="sub" style="margin-top:18px">Smaller open-source work on <a href="https://github.com/DaniyalJavedChoudhary">GitHub</a>: an MPU9250 I2C driver for ESP32, an RFID attendance system, an SNTP time client, a SIP client, and ThingsBoard integrations.</p>
+  <h2 style="margin-top:40px">Freelance client projects</h2>
+  <p class="sub" style="margin:-8px 0 18px">Fiverr and Upwork · 12 Fiverr reviews, 5.0 average. Client names are kept private.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="kind">Freelance · US client</div>
+      <h3>Raspberry Pi 5 pool-automation controller</h3>
+      <p>Controller for commercial pool equipment: Dockerised Node-RED on a Raspberry Pi 5 with MQTT, relay control and a camera dashboard.</p>
+      <div class="stack">Raspberry Pi 5 · Docker · Node-RED · MQTT · RTSP</div>
+    </div>
+    <div class="card">
+      <div class="kind">Freelance client project</div>
+      <h3>LoRa telemetry system</h3>
+      <p>STM32L0 and ESP32 field nodes on fabricated boards send sensor data over LoRa, with MQTT for remote monitoring.</p>
+      <div class="stack">STM32L0 · ESP32 · LoRa · MQTT</div>
+    </div>
+    <div class="card">
+      <div class="kind">Freelance client project</div>
+      <h3>LoRa smart-home kit</h3>
+      <p>An ultra-low-power LoRa mailbox sensor, a LoRa/Wi-Fi hub on a Heltec WiFi LoRa 32 V3 with a REST API and BLE setup, and a Flutter mobile app.</p>
+      <div class="stack">PlatformIO · C++ · LoRa · BLE · REST · Flutter</div>
+    </div>
+    <div class="card">
+      <div class="kind">Freelance client project</div>
+      <h3>Greenhouse light and climate control</h3>
+      <p>Node-RED control flows for greenhouse lighting and climate, with readings logged to InfluxDB.</p>
+      <div class="stack">Node-RED · MQTT · InfluxDB</div>
+    </div>
+    <div class="card">
+      <div class="kind">Freelance client project</div>
+      <h3>Raspberry Pi Pico W environmental logger</h3>
+      <p>BME280 temperature, humidity and pressure logging on a Pico W: a web server, timestamped logging to Google Sheets through Apps Script, and Wi-Fi reconnect handling.</p>
+      <div class="stack">Raspberry Pi Pico W · MicroPython · BME280 · Google Apps Script</div>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:18px">More open-source firmware on <a href="https://github.com/DaniyalJavedChoudhary">GitHub</a>: an MPU9250 I2C driver for ESP32, an SNTP time client, a SIP client, an HTTP web server for industrial water management, and ThingsBoard integrations.</p>
 </div></section>
 
 <section id="experience"><div class="wrap">
@@ -144,8 +203,7 @@
   <div class="item">
     <div class="when">2024 – Present</div>
     <div><h3>Freelance Embedded and IoT Engineer</h3><div class="sub">Fiverr and Upwork · 12 Fiverr reviews, 5.0 average</div>
-      <ul class="points"><li>A Raspberry Pi 5 pool-automation controller for a US client (Docker, Node-RED, MQTT, relays, camera dashboard).</li>
-      <li>A LoRa telemetry system with STM32L0 and ESP32 field nodes reporting over MQTT.</li></ul></div>
+      <ul class="points"><li>Edge AI, embedded and IoT projects for international clients, including on-device pedestrian counting, water-quality anomaly detection on ESP32, LoRa sensor systems and a Raspberry Pi 5 pool controller for a US client.</li></ul></div>
   </div>
   <div class="item">
     <div class="when">Jul 2025 – Aug 2025</div>
@@ -170,7 +228,7 @@
   <dl class="skills">
     <dt>Languages</dt><dd>C, C++, Python, JavaScript / TypeScript</dd>
     <dt>Embedded</dt><dd>ESP32 (ESP-IDF), STM32, FreeRTOS, I2C, SPI, UART, Modbus, BLE, LoRa</dd>
-    <dt>Machine learning</dt><dd>scikit-learn, Random Forest, CSI feature pipelines</dd>
+    <dt>Machine learning</dt><dd>PyTorch, scikit-learn, INT8 models on Edge TPU, anomaly detection (autoencoder, Mahalanobis), Random Forest</dd>
     <dt>IoT and cloud</dt><dd>MQTT, ThingsBoard, Node-RED, OTA updates, AWS (incl. AWS IoT Core), GCP, Grafana, Sumo Logic</dd>
     <dt>Systems and tools</dt><dd>Docker, Linux (Raspberry Pi), Git, logic analyzer, oscilloscope</dd>
   </dl>
