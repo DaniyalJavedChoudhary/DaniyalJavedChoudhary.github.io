@@ -11,242 +11,408 @@
 <meta property="og:url" content="https://daniyaljavedchoudhary.github.io/">
 <meta property="og:image" content="https://daniyaljavedchoudhary.github.io/photo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#1c2430;--muted:#5b6675;--line:#e3e7ec;--bg:#fbfbfa;--card:#fff;--accent:#0f5e6e;--accent-soft:#e6f1f3}
+  :root{
+    --navy:#0c1628;--navy-2:#13203a;--ink:#18212f;--muted:#5d6879;--line:#e4e8ee;--bg:#f7f8fa;--card:#fff;
+    --teal:#0e8a8a;--teal-soft:#e3f3f2;--amber:#c27a12;--amber-soft:#fbf1e1;--blue:#2f5fb3;--blue-soft:#e8eefa
+  }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
-  a{color:var(--accent);text-decoration:none}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal);text-decoration:none}
   a:hover{text-decoration:underline}
-  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
-  nav{position:sticky;top:0;background:rgba(251,251,250,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
-  nav .brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:18px;color:var(--ink)}
-  nav ul{display:flex;gap:22px;list-style:none;font-size:14.5px}
-  nav ul a{color:var(--muted)}
-  nav ul a:hover{color:var(--accent);text-decoration:none}
-  header{padding:64px 0 48px}
-  .hero{display:grid;grid-template-columns:1fr 190px;gap:40px;align-items:center}
-  h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:40px;line-height:1.15;letter-spacing:-.01em}
-  .role{margin-top:10px;font-size:18px;color:var(--muted)}
-  .intro{margin-top:20px;font-size:16.5px;max-width:600px}
-  .photo{width:190px;height:190px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
-  .links{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
-  .btn{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14.5px;font-weight:500;color:var(--ink)}
-  .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .btn.primary:hover{background:#0b4a57;color:#fff}
-  section{padding:44px 0;border-top:1px solid var(--line)}
-  h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:26px;margin-bottom:20px}
-  h3{font-size:17px;font-weight:600}
-  .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tag{background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-size:14px;font-weight:500}
-  .item{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:14px 0}
-  .item+.item{border-top:1px dashed var(--line)}
-  .when{color:var(--muted);font-size:14.5px;padding-top:2px}
-  .sub{color:var(--muted);font-size:15px}
-  ul.points{margin:8px 0 0 18px}
-  ul.points li{margin:3px 0}
-  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-  .card .kind{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:600}
-  .card h3{margin:6px 0 8px}
-  .card p{font-size:15px}
-  .card .stack{margin-top:12px;font-size:13.5px;color:var(--muted)}
-  .card .more{margin-top:10px;font-size:14.5px;font-weight:500}
-  .result{display:inline-block;margin-top:10px;font-size:14px;background:#f3f5f7;border-radius:6px;padding:4px 10px}
-  .skills{display:grid;grid-template-columns:170px 1fr;gap:10px 20px;font-size:15.5px}
-  .skills dt{color:var(--muted)}
-  footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px}
-  @media (max-width:720px){
+  img{max-width:100%;display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  nav{position:fixed;inset:0 0 auto 0;z-index:20;transition:background .25s,box-shadow .25s}
+  nav.scrolled{background:rgba(12,22,40,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  nav .brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:19px;color:#fff}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:14.5px}
+  nav ul a{color:#c9d3e3}
+  nav ul a:hover{color:#fff;text-decoration:none}
+
+  header{position:relative;background:var(--navy);color:#e9eef6;padding:128px 0 0;overflow:hidden}
+  header::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+  .hero{position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#bfe9e6;background:rgba(14,138,138,.18);border:1px solid rgba(94,206,200,.35);padding:5px 12px;border-radius:999px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#4fd1c5;box-shadow:0 0 0 4px rgba(79,209,197,.18)}
+  h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:50px;line-height:1.1;margin-top:18px;color:#fff;letter-spacing:-.01em}
+  .role{margin-top:12px;font-size:19px;color:#9fb0c8}
+  .intro{margin-top:22px;font-size:17px;max-width:610px;color:#d4dce8}
+  .links{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-size:15px;font-weight:600;border:1px solid rgba(255,255,255,.18);color:#e9eef6;transition:.2s}
+  .btn:hover{text-decoration:none;border-color:#fff;color:#fff}
+  .btn.primary{background:#14a3a0;border-color:#14a3a0;color:#fff}
+  .btn.primary:hover{background:#0f8c89}
+  .btn svg{width:17px;height:17px}
+  .portrait{justify-self:end;position:relative}
+  .portrait img{width:270px;height:270px;object-fit:cover;border-radius:24px;border:1px solid rgba(255,255,255,.15);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .portrait span{position:absolute;left:-18px;bottom:22px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;padding:8px 12px;border-radius:10px;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+  .stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:72px;background:rgba(255,255,255,.08);border-radius:16px 16px 0 0;overflow:hidden}
+  .stat{background:var(--navy-2);padding:24px 22px}
+  .stat b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:32px;color:#fff;line-height:1.1}
+  .stat span{font-size:13.5px;color:#9fb0c8}
+
+  section{padding:88px 0}
+  section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  h2{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:34px;line-height:1.2;margin:8px 0 14px;letter-spacing:-.01em}
+  .lead{font-size:17px;color:var(--muted);max-width:720px}
+
+  .research{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;margin-top:28px}
+  .question{font-family:"Source Serif 4",Georgia,serif;font-size:23px;line-height:1.45;border-left:3px solid var(--teal);padding-left:22px}
+  .interests{display:grid;gap:12px}
+  .interest{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .interest .ic{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal)}
+  .interest .ic svg{width:19px;height:19px}
+  .interest b{display:block;font-size:15.5px}
+  .interest span{font-size:14px;color:var(--muted)}
+
+  .featured{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px;box-shadow:0 20px 40px rgba(16,30,54,.06)}
+  .featured .shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .featured .shots img{border-radius:12px;border:1px solid var(--line);background:#fff;object-fit:cover;width:100%;height:100%}
+  .featured .shots .big{grid-row:span 2}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:6px}
+  .t-teal{background:var(--teal-soft);color:var(--teal)}
+  .t-amber{background:var(--amber-soft);color:var(--amber)}
+  .t-blue{background:var(--blue-soft);color:var(--blue)}
+  .featured h3{font-family:"Source Serif 4",Georgia,serif;font-size:26px;line-height:1.25;margin:12px 0 10px}
+  .featured p{color:#3b4555}
+  .metric{display:flex;gap:16px;margin:20px 0;flex-wrap:wrap}
+  .metric div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  .metric b{display:block;font-size:22px;font-family:"Source Serif 4",Georgia,serif}
+  .metric span{font-size:13px;color:var(--muted)}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .stack span{font-size:12.5px;font-family:"JetBrains Mono",monospace;background:#eef1f5;color:#3b4555;padding:3px 8px;border-radius:6px}
+  .more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:15px}
+
+  .group-title{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:56px 0 18px;flex-wrap:wrap}
+  .group-title h3{font-family:"Source Serif 4",Georgia,serif;font-size:24px}
+  .group-title span{color:var(--muted);font-size:14.5px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(16,30,54,.09)}
+  .card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--teal)}
+  .card.amber::before{background:var(--amber)} .card.blue::before{background:var(--blue)}
+  .card .tag{align-self:flex-start}
+  .card h4{font-size:17.5px;line-height:1.35;margin:12px 0 8px}
+  .card p{font-size:15px;color:#3b4555;flex:1}
+  .card .result{margin-top:14px;font-size:14px;font-weight:600;color:var(--ink);background:var(--bg);border-radius:8px;padding:8px 10px}
+  .card .stack{margin-top:12px}
+  .card .more{margin-top:12px;font-size:14.5px}
+
+  .timeline{position:relative;margin-top:34px;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .job{position:relative;padding-bottom:34px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-30px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+  .job .when{font-size:13.5px;font-weight:600;color:var(--teal)}
+  .job h4{font-size:19px;margin-top:2px}
+  .job .org{color:var(--muted);font-size:15px}
+  .job ul{margin:10px 0 0 18px;color:#3b4555}
+  .job li{margin:4px 0}
+
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+  .panel h4{font-size:19px}
+  .panel .org{color:var(--muted);font-size:15px;margin-top:2px}
+  .panel .facts{display:flex;gap:14px;margin-top:18px;flex-wrap:wrap}
+  .panel .facts div{flex:1;min-width:110px;background:var(--bg);border-radius:12px;padding:12px 14px}
+  .panel .facts b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:22px}
+  .panel .facts span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+  td{padding:9px 0;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px}
+  tr:last-child td{border-bottom:none}
+
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+  .skills .panel h4{font-size:16px;margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{font-size:13.5px;background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+
+  .cta{background:var(--navy);color:#e9eef6;border-radius:22px;padding:52px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;position:relative;overflow:hidden}
+  .cta::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px}
+  .cta>*{position:relative}
+  .cta h2{color:#fff;margin-top:0}
+  .cta p{color:#c3cede}
+  .cta .links{justify-content:flex-end;margin-top:0}
+  footer{padding:34px 0 50px;color:var(--muted);font-size:14px;text-align:center}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
     nav ul{display:none}
-    .hero{grid-template-columns:1fr}.photo{width:130px;height:130px;order:-1}
-    h1{font-size:32px}
-    .item,.skills{grid-template-columns:1fr;gap:4px}
-    .cards{grid-template-columns:1fr}
+    .hero,.research,.featured,.edu,.cta{grid-template-columns:1fr}
+    .portrait{justify-self:start;order:-1}.portrait img{width:170px;height:170px}
+    h1{font-size:38px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .cards,.skills{grid-template-columns:1fr}
+    .cta{padding:34px}.cta .links{justify-content:flex-start}
   }
 </style>
 </head>
 <body>
-<nav><div class="wrap">
+<nav id="nav"><div class="wrap">
   <a class="brand" href="#top">Daniyal Javed Choudhary</a>
   <ul><li><a href="#research">Research</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
 </div></nav>
 
-<header id="top"><div class="wrap hero">
-  <div>
-    <h1>Daniyal Javed Choudhary</h1>
-    <p class="role">Embedded systems and IoT engineer · Prospective PhD student in edge AI</p>
-    <p class="intro">I build firmware for connected devices and the software around them. I graduated with a BS in Electrical Engineering from PIEAS in 2026 and work as a Junior Embedded Developer at Embinx. I want to do PhD research on machine learning that runs on small devices: sensing models that stay accurate on a microcontroller when the environment around them changes.</p>
-    <div class="links">
-      <a class="btn primary" href="cv.pdf">Download CV (PDF)</a>
-      <a class="btn" href="mailto:daniyal.javaid373@gmail.com">Email</a>
-      <a class="btn" href="https://github.com/DaniyalJavedChoudhary">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/daniyal-choudhary/">LinkedIn</a>
+<header id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="badge"><i></i>Looking for a funded PhD position, 2027</span>
+        <h1>Daniyal Javed Choudhary</h1>
+        <p class="role">Embedded systems and IoT engineer · Edge AI</p>
+        <p class="intro">I build firmware for connected devices and the software around them, and I have started putting trained models on the devices themselves. I graduated in Electrical Engineering from PIEAS in 2026 and work as a Junior Embedded Developer at Embinx. My PhD goal is machine learning that stays accurate on small, low-power devices.</p>
+        <div class="links">
+          <a class="btn primary" href="cv.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>Download CV</a>
+          <a class="btn" href="mailto:daniyal.javaid373@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+          <a class="btn" href="https://github.com/DaniyalJavedChoudhary"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/daniyal-choudhary/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="portrait"><img src="photo.jpg" alt="Daniyal Javed Choudhary"><span>BS EE, PIEAS 2026</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>A+</b><span>Final year project grade</span></div>
+      <div class="stat"><b>±2%</b><span>Dosing error, down from 40–186%</span></div>
+      <div class="stat"><b>98.33%</b><span>Wi-Fi CSI localization accuracy</span></div>
+      <div class="stat"><b>0.879</b><span>F1, on-device pedestrian counter</span></div>
     </div>
   </div>
-  <img class="photo" src="photo.jpg" alt="Photo of Daniyal Javed Choudhary">
-</div></header>
+</header>
 
 <main>
-<section id="research"><div class="wrap">
-  <h2>Research interests</h2>
-  <div class="tags">
-    <span class="tag">Edge AI and TinyML</span><span class="tag">On-device machine learning</span><span class="tag">Wireless sensing (Wi-Fi CSI)</span>
-    <span class="tag">Internet of Things</span><span class="tag">Embedded and real-time systems</span><span class="tag">Reliable firmware updates for device fleets</span>
+<section id="research" class="alt"><div class="wrap">
+  <div class="eyebrow">Research interests</div>
+  <h2>Making models work on small devices</h2>
+  <div class="research">
+    <p class="question reveal">In my Wi-Fi localization prototype, a model trained once in a fixed room slowly stops being right as furniture and people move. I want to study how a model on a microcontroller can notice this drift, adapt with a little new data within tight memory and energy limits, and be updated safely on devices already in the field.</p>
+    <div class="interests reveal">
+      <div class="interest"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div><div><b>Edge AI and TinyML</b><span>Quantized models on microcontrollers and small accelerators</span></div></div>
+      <div class="interest"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12a10 10 0 0114 0M8.5 15.5a5 5 0 017 0M2 8.5a15 15 0 0120 0"/><circle cx="12" cy="19" r="1"/></svg></div><div><b>Wireless sensing</b><span>Using Wi-Fi channel state information as a sensor</span></div></div>
+      <div class="interest"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div><b>On-device learning</b><span>Detecting and adapting to drift without the cloud</span></div></div>
+      <div class="interest"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></div><div><b>Reliable IoT systems</b><span>Real-time firmware and safe over-the-air updates</span></div></div>
+    </div>
   </div>
-  <p style="margin-top:18px;max-width:760px">The question I keep returning to is the step between a noisy sensor and a reliable decision. In my Wi-Fi localization prototype, a model trained once in a fixed room slowly stops being right as furniture and people move. I would like to study how a model on a microcontroller can notice this drift, adapt with a small amount of new data within tight memory and energy limits, and be updated safely on devices already in the field.</p>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <h2>Edge AI projects</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="kind">Independent project · 2026</div>
-      <h3>Wi-Fi CSI indoor localization</h3>
-      <p>Two ESP32-C3 boards in promiscuous mode capture channel state information on 64 subcarriers and stream amplitude and variance features to a Python pipeline. A Random Forest classifier trained on 600 labelled samples locates a person among six positions in a room, with a real-time inference script.</p>
-      <div class="result">98.33% classification accuracy, 6 positions</div>
-      <div class="stack">ESP-IDF · C · Python · scikit-learn</div>
-      <div class="more"><a href="https://github.com/DaniyalJavedChoudhary/wifi-csi-localization">Code on GitHub</a></div>
+  <div class="eyebrow">Projects</div>
+  <h2>What I have built</h2>
+  <p class="lead">Research and academic projects, edge AI work for clients, and embedded systems built at university and for clients in several countries.</p>
+
+  <div class="featured reveal">
+    <div class="shots">
+      <img class="big" src="img/fyp-hardware.jpg" alt="Batch mixing system hardware with two tanks, mixer and dispensing tank">
+      <img src="img/fyp-dashboard.jpg" alt="Node-RED dashboard showing tank levels, temperature, pH and stirrer speed">
+      <img src="img/fyp-architecture.jpg" alt="System diagram: sensors and actuators connected to the ESP32">
     </div>
-    <div class="card">
-      <div class="kind">Freelance client project</div>
-      <h3>On-device pedestrian counter for park entrances</h3>
-      <p>A low-cost visitor counter that runs fully on a Coral Dev Board Micro. An always-on Visual Wake Words model wakes an INT8 YOLOv8n pedestrian detector on the Edge TPU, followed by a lightweight tracker and a line-crossing counter. No images leave the device.</p>
-      <div class="result">F1 0.879 · 5.2 FPS live · count error within ±1 to ±5</div>
-      <div class="stack">Coral Dev Board Micro · Edge TPU · YOLOv8n (INT8) · Visual Wake Words · tracking</div>
-    </div>
-    <div class="card">
-      <div class="kind">Freelance client project</div>
-      <h3>Edge AI water-quality anomaly detection</h3>
-      <p>Anomaly detection for early algal blooms, contamination and sensor faults, running inside ESP32 sensor firmware. Compared statistical and neural models on pH, conductivity, turbidity and TDS data, and compiled both a Mahalanobis-distance detector and a dense autoencoder into the firmware.</p>
-      <div class="result">F1 0.9965 · +2.8 KB flash, 24 B RAM on ESP32</div>
-      <div class="stack">ESP32-WROOM-32E · Python · PyTorch · scikit-learn · C++ · Arduino-ESP32</div>
-    </div>
-  </div>
-  <h2 style="margin-top:40px">Embedded systems and IoT projects</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="kind">Final year project · 2025–2026</div>
+    <div>
+      <span class="tag t-teal">Final year project · Grade A+</span>
       <h3>Automated batch mixing and neutralization system</h3>
-      <p>I designed and wrote the complete ESP32 firmware: nine FreeRTOS tasks for pumps, heater, stirrer, ultrasonic, flow, pH and temperature sensing, and Wi-Fi, with telemetry over MQTT to a Node-RED dashboard. Moving dosing feedback from flow-pulse counting to ultrasonic level measurement, and gating interrupts while actuators switched, fixed the dosing accuracy.</p>
-      <div class="result">Dosing error: 40–186% → within ±2%</div>
-      <div class="stack">ESP32 · ESP-IDF · FreeRTOS · MQTT · Node-RED · Docker · Grade A+</div>
-      <div class="more"><a href="https://github.com/DaniyalJavedChoudhary/ESP32-Automated-Batch-Mixer">Code on GitHub</a></div>
-    </div>
-    <div class="card">
-      <div class="kind">Personal project · 2026</div>
-      <h3>Embedron Fleet: OTA backend for ESP32 fleets</h3>
-      <p>A backend for managing groups of ESP32 devices: device registry, live telemetry, and staged firmware rollouts that stop automatically when failures pass a threshold. Tested with 20 simulated devices.</p>
-      <div class="stack">Node.js · MQTT · Docker</div>
-    </div>
-    <div class="card">
-      <div class="kind">University project</div>
-      <h3>Smart AC energy meter</h3>
-      <p>ESP32 meter that measures AC voltage and current with ZMPT101B and CT sensors, calculates power and energy, and shows the readings on an LCD.</p>
-      <div class="stack">ESP32 · ZMPT101B · CT sensor · EmonLib</div>
-      <div class="more"><a href="https://github.com/DaniyalJavedChoudhary/Smart_Energy_meter">Code on GitHub</a></div>
-    </div>
-    <div class="card">
-      <div class="kind">Project</div>
-      <h3>RFID attendance system</h3>
-      <p>Attendance system on a Raspberry Pi Pico W with an RC522 RFID reader. Each scan is published over MQTT for live tracking.</p>
-      <div class="stack">Raspberry Pi Pico W · RC522 · MicroPython · MQTT</div>
-      <div class="more"><a href="https://github.com/DaniyalJavedChoudhary/RFID-Attendance-Project">Code on GitHub</a></div>
+      <p>I designed and wrote the complete ESP32 firmware: nine FreeRTOS tasks for the pumps, heater, stirrer, Wi-Fi, and the ultrasonic, flow, pH and temperature sensors, with live data over MQTT to a Node-RED dashboard. The first tests were off by up to 186% because the flow sensors gave false pulses whenever a pump or heater switched. Moving dosing feedback to ultrasonic level measurement fixed it.</p>
+      <div class="metric"><div><b>40–186% → ±2%</b><span>Dosing error</span></div><div><b>9</b><span>FreeRTOS tasks</span></div></div>
+      <div class="stack"><span>ESP32</span><span>ESP-IDF</span><span>FreeRTOS</span><span>MQTT</span><span>Node-RED</span></div>
+      <a class="more" href="https://github.com/DaniyalJavedChoudhary/ESP32-Automated-Batch-Mixer">View code on GitHub →</a>
     </div>
   </div>
-  <h2 style="margin-top:40px">Freelance client projects</h2>
-  <p class="sub" style="margin:-8px 0 18px">Fiverr and Upwork · 12 Fiverr reviews, 5.0 average. Client names are kept private.</p>
+
+  <div class="group-title"><h3>Edge AI</h3><span>Machine learning running on the device</span></div>
   <div class="cards">
-    <div class="card">
-      <div class="kind">Freelance · US client</div>
-      <h3>Raspberry Pi 5 pool-automation controller</h3>
-      <p>Controller for commercial pool equipment: Dockerised Node-RED on a Raspberry Pi 5 with MQTT, relay control and a camera dashboard.</p>
-      <div class="stack">Raspberry Pi 5 · Docker · Node-RED · MQTT · RTSP</div>
+    <div class="card reveal">
+      <span class="tag t-teal">Independent · 2026</span>
+      <h4>Wi-Fi CSI indoor localization</h4>
+      <p>Two ESP32-C3 boards record Wi-Fi channel state information on 64 subcarriers. A Random Forest trained on 600 labelled samples tells which of six positions a person is standing in, with a real-time inference script.</p>
+      <div class="result">98.33% accuracy across 6 positions</div>
+      <div class="stack"><span>ESP-IDF</span><span>Python</span><span>scikit-learn</span></div>
+      <a class="more" href="https://github.com/DaniyalJavedChoudhary/wifi-csi-localization">Code on GitHub →</a>
     </div>
-    <div class="card">
-      <div class="kind">Freelance client project</div>
-      <h3>LoRa telemetry system</h3>
-      <p>STM32L0 and ESP32 field nodes on fabricated boards send sensor data over LoRa, with MQTT for remote monitoring.</p>
-      <div class="stack">STM32L0 · ESP32 · LoRa · MQTT</div>
+    <div class="card reveal">
+      <span class="tag t-teal">Client project · 2026</span>
+      <h4>On-device pedestrian counter</h4>
+      <p>A visitor counter for park entrances that runs fully on a Coral Dev Board Micro. A small always-on vision model wakes an INT8 YOLOv8n detector on the Edge TPU, followed by a tracker and a line-crossing counter. No images leave the device.</p>
+      <div class="result">F1 0.879 · 5.2 FPS on live video</div>
+      <div class="stack"><span>Edge TPU</span><span>YOLOv8n INT8</span><span>Coral Micro</span></div>
     </div>
-    <div class="card">
-      <div class="kind">Freelance client project</div>
-      <h3>LoRa smart-home kit</h3>
-      <p>An ultra-low-power LoRa mailbox sensor, a LoRa/Wi-Fi hub on a Heltec WiFi LoRa 32 V3 with a REST API and BLE setup, and a Flutter mobile app.</p>
-      <div class="stack">PlatformIO · C++ · LoRa · BLE · REST · Flutter</div>
-    </div>
-    <div class="card">
-      <div class="kind">Freelance client project</div>
-      <h3>Greenhouse light and climate control</h3>
-      <p>Node-RED control flows for greenhouse lighting and climate, with readings logged to InfluxDB.</p>
-      <div class="stack">Node-RED · MQTT · InfluxDB</div>
-    </div>
-    <div class="card">
-      <div class="kind">Freelance client project</div>
-      <h3>Raspberry Pi Pico W environmental logger</h3>
-      <p>BME280 temperature, humidity and pressure logging on a Pico W: a web server, timestamped logging to Google Sheets through Apps Script, and Wi-Fi reconnect handling.</p>
-      <div class="stack">Raspberry Pi Pico W · MicroPython · BME280 · Google Apps Script</div>
+    <div class="card reveal">
+      <span class="tag t-teal">Client project · 2026</span>
+      <h4>Water-quality anomaly detection</h4>
+      <p>Detects early algal blooms, contamination and sensor faults from pH, conductivity, turbidity and TDS readings. I compared statistical and neural models and compiled the best two into the ESP32 sensor firmware.</p>
+      <div class="result">F1 0.9965 in 2.8 KB of flash</div>
+      <div class="stack"><span>ESP32</span><span>PyTorch</span><span>C++</span></div>
     </div>
   </div>
-  <p class="sub" style="margin-top:18px">Drivers and smaller projects on <a href="https://github.com/DaniyalJavedChoudhary">GitHub</a>: an MPU9250 IMU driver for ESP32, an industrial water management system with an HTTP web server (Real-Time Embedded Systems course project), an ESP32-S3 SIP headset, and ThingsBoard and WebSocket examples.</p>
+
+  <div class="group-title"><h3>Embedded systems</h3><span>University and personal projects</span></div>
+  <div class="cards">
+    <div class="card blue reveal">
+      <span class="tag t-blue">Personal · 2026</span>
+      <h4>Embedron Fleet: OTA updates for ESP32</h4>
+      <p>A backend for groups of ESP32 devices: device registry, live data over MQTT, and staged firmware rollouts that stop on their own when failures rise. Tested with 20 simulated devices.</p>
+      <div class="stack"><span>Node.js</span><span>MQTT</span><span>Docker</span></div>
+    </div>
+    <div class="card blue reveal">
+      <span class="tag t-blue">Course project</span>
+      <h4>Industrial water management system</h4>
+      <p>Real-Time Embedded Systems project on an ESP32-S3: a water management controller with an HTTP web server for monitoring and control.</p>
+      <div class="stack"><span>ESP32-S3</span><span>ESP-IDF</span><span>HTTP</span></div>
+      <a class="more" href="https://github.com/DaniyalJavedChoudhary/Industrial_Water_Management_System_Http_Webserver_Based">Code on GitHub →</a>
+    </div>
+    <div class="card blue reveal">
+      <span class="tag t-blue">Course project · 2024</span>
+      <h4>Smart AC energy meter</h4>
+      <p>An ESP32 meter that measures AC voltage and current with ZMPT101B and CT sensors, calculates power and energy, and shows the readings on an LCD.</p>
+      <div class="stack"><span>ESP32</span><span>ZMPT101B</span><span>EmonLib</span></div>
+      <a class="more" href="https://github.com/DaniyalJavedChoudhary/Smart_Energy_meter">Code on GitHub →</a>
+    </div>
+    <div class="card blue reveal">
+      <span class="tag t-blue">Project</span>
+      <h4>ESP32-S3 SIP headset</h4>
+      <p>Turns an ESP32-S3 into a USB audio headset that registers with a SIP server and carries call audio over RTP (G.711).</p>
+      <div class="stack"><span>ESP32-S3</span><span>USB audio</span><span>SIP / RTP</span></div>
+      <a class="more" href="https://github.com/DaniyalJavedChoudhary/Full_SipClient">Code on GitHub →</a>
+    </div>
+    <div class="card blue reveal">
+      <span class="tag t-blue">Project</span>
+      <h4>RFID attendance system</h4>
+      <p>Attendance on a Raspberry Pi Pico W with an RC522 RFID reader. Each scan is published over MQTT for live tracking.</p>
+      <div class="stack"><span>Pico W</span><span>MicroPython</span><span>MQTT</span></div>
+      <a class="more" href="https://github.com/DaniyalJavedChoudhary/RFID-Attendance-Project">Code on GitHub →</a>
+    </div>
+    <div class="card blue reveal">
+      <span class="tag t-blue">Driver</span>
+      <h4>MPU9250 driver for ESP32</h4>
+      <p>An ESP-IDF driver for the MPU9250 9-axis IMU (gyroscope, accelerometer and magnetometer) with I2C debug logging.</p>
+      <div class="stack"><span>ESP-IDF</span><span>I2C</span><span>C</span></div>
+      <a class="more" href="https://github.com/DaniyalJavedChoudhary/MPU9250_Driver_for_ESP32_with_I2C">Code on GitHub →</a>
+    </div>
+  </div>
+
+  <div class="group-title"><h3>Freelance client projects</h3><span>Fiverr and Upwork · 12 reviews, 5.0 average · client names kept private</span></div>
+  <div class="cards">
+    <div class="card amber reveal">
+      <span class="tag t-amber">US client</span>
+      <h4>Raspberry Pi 5 pool controller</h4>
+      <p>Controller for commercial pool equipment: Dockerised Node-RED on a Raspberry Pi 5 with MQTT, relay control and a camera dashboard.</p>
+      <div class="stack"><span>Raspberry Pi 5</span><span>Docker</span><span>Node-RED</span></div>
+    </div>
+    <div class="card amber reveal">
+      <span class="tag t-amber">Client</span>
+      <h4>LoRa telemetry system</h4>
+      <p>STM32L0 and ESP32 field nodes on fabricated boards send sensor data over LoRa, with MQTT for remote monitoring.</p>
+      <div class="stack"><span>STM32L0</span><span>ESP32</span><span>LoRa</span></div>
+    </div>
+    <div class="card amber reveal">
+      <span class="tag t-amber">Client</span>
+      <h4>LoRa smart-home kit</h4>
+      <p>A low-power LoRa mailbox sensor, a LoRa and Wi-Fi hub with a REST API and BLE setup, and a Flutter mobile app.</p>
+      <div class="stack"><span>LoRa</span><span>BLE</span><span>Flutter</span></div>
+    </div>
+    <div class="card amber reveal">
+      <span class="tag t-amber">Client</span>
+      <h4>Greenhouse light and climate control</h4>
+      <p>Node-RED control flows for greenhouse lighting and climate, with readings logged to InfluxDB.</p>
+      <div class="stack"><span>Node-RED</span><span>MQTT</span><span>InfluxDB</span></div>
+    </div>
+    <div class="card amber reveal">
+      <span class="tag t-amber">Client</span>
+      <h4>Pico W environmental logger</h4>
+      <p>Logs BME280 temperature, humidity and pressure from a Pico W to Google Sheets, with a local web page and Wi-Fi reconnect handling.</p>
+      <div class="stack"><span>Pico W</span><span>MicroPython</span><span>Apps Script</span></div>
+    </div>
+  </div>
 </div></section>
 
-<section id="experience"><div class="wrap">
-  <h2>Experience</h2>
-  <div class="item">
-    <div class="when">Aug 2026 – Present</div>
-    <div><h3>Junior Embedded Developer</h3><div class="sub">Embinx (SMC-Private) Limited, Faisalabad</div>
-      <ul class="points"><li>ESP32-S3 firmware for connected industrial products, including energy meters and a weather station.</li>
-      <li>Modbus communication with external meters; Wi-Fi, Ethernet and GSM connectivity; over-the-air updates; telemetry to ThingsBoard over MQTT.</li></ul></div>
-  </div>
-  <div class="item">
-    <div class="when">2024 – Present</div>
-    <div><h3>Freelance Embedded and IoT Engineer</h3><div class="sub">Fiverr and Upwork · 12 Fiverr reviews, 5.0 average</div>
-      <ul class="points"><li>Edge AI, embedded and IoT projects for international clients, including on-device pedestrian counting, water-quality anomaly detection on ESP32, LoRa sensor systems and a Raspberry Pi 5 pool controller for a US client.</li></ul></div>
-  </div>
-  <div class="item">
-    <div class="when">Jul 2025 – Aug 2025</div>
-    <div><h3>Embedded IoT Intern</h3><div class="sub">Embinx (SMC-Private) Limited</div>
-      <ul class="points"><li>ESP-IDF firmware; I2C, SPI and UART drivers; Wi-Fi and Bluetooth connectivity; ThingsBoard integration.</li></ul></div>
+<section id="experience" class="alt"><div class="wrap">
+  <div class="eyebrow">Experience</div>
+  <h2>Where I work</h2>
+  <div class="timeline">
+    <div class="job reveal">
+      <div class="when">Aug 2026 – Present</div>
+      <h4>Junior Embedded Developer</h4>
+      <div class="org">Embinx (SMC-Private) Limited, Faisalabad</div>
+      <ul><li>ESP32-S3 firmware for connected industrial products, including energy meters and a weather station.</li>
+      <li>Modbus integration with external meters; Wi-Fi, Ethernet and GSM connectivity; over-the-air updates; data to ThingsBoard over MQTT.</li></ul>
+    </div>
+    <div class="job reveal">
+      <div class="when">2024 – Present</div>
+      <h4>Freelance Embedded and IoT Engineer</h4>
+      <div class="org">Fiverr and Upwork · 12 Fiverr reviews, 5.0 average</div>
+      <ul><li>Edge AI, embedded and IoT projects for clients in several countries, including the US.</li></ul>
+    </div>
+    <div class="job reveal">
+      <div class="when">Jul 2025 – Aug 2025</div>
+      <h4>Embedded IoT Intern</h4>
+      <div class="org">Embinx (SMC-Private) Limited</div>
+      <ul><li>ESP-IDF firmware; I2C, SPI and UART drivers; Wi-Fi and Bluetooth; ThingsBoard integration.</li></ul>
+    </div>
   </div>
 </div></section>
 
 <section id="education"><div class="wrap">
-  <h2>Education</h2>
-  <div class="item">
-    <div class="when">Sep 2022 – Jun 2026</div>
-    <div><h3>BS Electrical Engineering</h3><div class="sub">Pakistan Institute of Engineering and Applied Sciences (PIEAS), Islamabad</div>
-      <ul class="points"><li>CGPA 3.24/4.00; semester GPA rose from 2.74 (3rd semester) to 3.56 (7th semester).</li>
-      <li>Selected courses: Computational Intelligence in Engineering Applications (A-, lab A+), Real-Time Embedded Systems (B+, lab A), FPGA-Based Design (A-, lab A), Digital Signal Processing (B+, lab A).</li>
-      <li>Final year project: grade A+. Supervisor Dr. Muhammad Riaz; co-supervisor Dr. Ghulam Mustafa.</li></ul></div>
+  <div class="eyebrow">Education</div>
+  <h2>BS Electrical Engineering, PIEAS</h2>
+  <div class="edu">
+    <div class="panel reveal">
+      <h4>Pakistan Institute of Engineering and Applied Sciences</h4>
+      <div class="org">Islamabad · Sep 2022 – Jun 2026</div>
+      <div class="facts">
+        <div><b>3.24</b><span>CGPA out of 4.00</span></div>
+        <div><b>3.56</b><span>GPA, Fall 2025</span></div>
+        <div><b>A+</b><span>Final year project</span></div>
+      </div>
+      <p style="margin-top:16px;color:#3b4555;font-size:15px">Final year project supervised by Dr. Muhammad Riaz, co-supervised by Dr. Ghulam Mustafa.</p>
+    </div>
+    <div class="panel reveal">
+      <h4>Courses closest to my research</h4>
+      <table>
+        <tr><td>Computational Intelligence in Engineering Applications</td><td>A- · lab A+</td></tr>
+        <tr><td>Real-Time Embedded Systems</td><td>B+ · lab A</td></tr>
+        <tr><td>FPGA-Based Design</td><td>A- · lab A</td></tr>
+        <tr><td>Digital Signal Processing</td><td>B+ · lab A</td></tr>
+        <tr><td>Communication Systems</td><td>B · lab B+</td></tr>
+      </table>
+    </div>
   </div>
 </div></section>
 
-<section id="skills"><div class="wrap">
-  <h2>Skills</h2>
-  <dl class="skills">
-    <dt>Languages</dt><dd>C, C++, Python, JavaScript / TypeScript</dd>
-    <dt>Embedded</dt><dd>ESP32 (ESP-IDF), STM32, FreeRTOS, I2C, SPI, UART, Modbus, BLE, LoRa</dd>
-    <dt>Machine learning</dt><dd>PyTorch, scikit-learn, INT8 models on Edge TPU, anomaly detection (autoencoder, Mahalanobis), Random Forest</dd>
-    <dt>IoT and cloud</dt><dd>MQTT, ThingsBoard, Node-RED, OTA updates, AWS (incl. AWS IoT Core), GCP, Grafana, Sumo Logic</dd>
-    <dt>Systems and tools</dt><dd>Docker, Linux (Raspberry Pi), Git, logic analyzer, oscilloscope</dd>
-  </dl>
+<section class="alt"><div class="wrap">
+  <div class="eyebrow">Skills</div>
+  <h2>Tools I use</h2>
+  <div class="skills">
+    <div class="panel reveal"><h4>Embedded</h4><div class="chips"><span>C</span><span>C++</span><span>ESP32 (ESP-IDF)</span><span>STM32</span><span>FreeRTOS</span><span>I2C</span><span>SPI</span><span>UART</span><span>Modbus</span><span>BLE</span><span>LoRa</span></div></div>
+    <div class="panel reveal"><h4>Machine learning</h4><div class="chips"><span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>INT8 quantization</span><span>Edge TPU</span><span>Anomaly detection</span></div></div>
+    <div class="panel reveal"><h4>IoT and cloud</h4><div class="chips"><span>MQTT</span><span>ThingsBoard</span><span>Node-RED</span><span>InfluxDB</span><span>OTA updates</span><span>AWS IoT Core</span><span>GCP</span><span>Grafana</span><span>Docker</span><span>Linux</span></div></div>
+  </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <h2>Contact</h2>
-  <p>I am looking for a funded PhD position starting in 2027 in edge AI, IoT or on-device machine learning. I would be glad to hear from faculty working in these areas.</p>
-  <div class="links">
-    <a class="btn primary" href="mailto:daniyal.javaid373@gmail.com">daniyal.javaid373@gmail.com</a>
-    <a class="btn" href="cv.pdf">CV (PDF)</a>
-    <a class="btn" href="https://github.com/DaniyalJavedChoudhary">GitHub</a>
-    <a class="btn" href="https://www.linkedin.com/in/daniyal-choudhary/">LinkedIn</a>
+  <div class="cta reveal">
+    <div>
+      <h2>Let's talk</h2>
+      <p>I am looking for a funded PhD position starting in 2027 in edge AI, IoT or on-device machine learning. I would be glad to hear from faculty working in these areas.</p>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="mailto:daniyal.javaid373@gmail.com">daniyal.javaid373@gmail.com</a>
+      <a class="btn" href="cv.pdf">CV (PDF)</a>
+    </div>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap">Daniyal Javed Choudhary · Faisalabad, Pakistan · Updated December 2026</div></footer>
+<footer>Daniyal Javed Choudhary · Faisalabad, Pakistan · Updated December 2026</footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('scrolled',window.scrollY>40);
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
